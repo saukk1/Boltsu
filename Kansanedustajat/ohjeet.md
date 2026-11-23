@@ -1,6 +1,6 @@
 # Kansanedustajat
 
-Sovellus lukee edustajatiedot Metropolian JSON-aineistosta. Listaa voi rajata nimellä ja puolueella; hakuehdot toimivat myös yhdessä.
+Sovellus lukee edustajatiedot Metropolian JSON-aineistosta. Listaa voi rajata nimellä, puolueella ja vaalipiirillä sekä järjestää sukunimen, puolueen tai iän mukaan. Hakuehdot toimivat myös yhdessä. Iän mukainen järjestys perustuu syntymävuoteen. Sivulla näkyvät myös puolueiden paikkajakauma ja vaalipiirien tilastot koko aineistosta.
 
 ## Käynnistäminen
 

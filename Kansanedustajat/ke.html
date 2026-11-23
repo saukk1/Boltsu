@@ -8,26 +8,63 @@
     <script src="ke.js" defer></script>
 </head>
 <body>
+    <header>
+        <div class="ylatunniste">
+            <h1>Kansanedustajat</h1>
+            <nav aria-label="Sivun osiot">
+                <a href="#haku">Edustajat</a>
+                <a href="#paikkajakauma">Paikkajakauma</a>
+                <a href="#vaalipiiritilastot">Vaalipiiritilastot</a>
+            </nav>
+        </div>
+    </header>
+
     <main>
-        <h1>Kansanedustajat</h1>
-        <p>Hae edustajaa nimellä tai rajaa listaa puolueen mukaan.</p>
+        <section id="haku" aria-labelledby="haku-otsikko">
+            <h2 id="haku-otsikko">Hae edustajia</h2>
+            <form id="hakulomake" class="suodattimet">
+                <div>
+                    <label for="nimi">Nimihaku</label>
+                    <input id="nimi" type="search" placeholder="Etu- tai sukunimi">
+                </div>
+                <div>
+                    <label for="puolue">Puolue</label>
+                    <select id="puolue"><option value="">Kaikki puolueet</option></select>
+                </div>
+                <div>
+                    <label for="vaalipiiri">Vaalipiiri</label>
+                    <select id="vaalipiiri"><option value="">Kaikki vaalipiirit</option></select>
+                </div>
+                <div>
+                    <label for="jarjestys">Järjestä</label>
+                    <select id="jarjestys">
+                        <option value="nimi">Sukunimen mukaan</option>
+                        <option value="puolue">Puolueen mukaan</option>
+                        <option value="ika">Iän mukaan (vanhimmat ensin)</option>
+                    </select>
+                </div>
+                <button type="submit">Hae</button>
+            </form>
+            <p id="tilanne" role="status" aria-live="polite">Ladataan edustajia... Jos lataus ei käynnisty, avaa sovellus osoitteessa <a href="http://127.0.0.1:5000/">127.0.0.1:5000</a>.</p>
+            <ul id="edustajat" aria-label="Edustajat"></ul>
+        </section>
 
-        <form id="hakulomake" class="suodattimet">
-            <div>
-                <label for="nimi">Nimihaku</label>
-                <input id="nimi" type="search" placeholder="Etu- tai sukunimi">
-            </div>
-            <div>
-                <label for="puolue">Puolue</label>
-                <select id="puolue">
-                    <option value="">Kaikki puolueet</option>
-                </select>
-            </div>
-            <button type="submit">Hae</button>
-        </form>
+        <section id="paikkajakauma" aria-labelledby="paikkajakauma-otsikko">
+            <h2 id="paikkajakauma-otsikko">Puolueiden paikkajakauma</h2>
+            <p>Edustajien määrät koko aineistossa. Hakusuodattimet eivät muuta tilastoja.</p>
+            <ul id="puoluekaavio" class="kaavio" aria-label="Puolueiden edustajamäärät"></ul>
+        </section>
 
-        <p id="tilanne" role="status" aria-live="polite">Ladataan edustajia... Jos lataus ei käynnisty, avaa sovellus osoitteessa <a href="http://127.0.0.1:5000/">127.0.0.1:5000</a>.</p>
-        <ul id="edustajat"></ul>
+        <section id="vaalipiiritilastot" aria-labelledby="vaalipiiritilastot-otsikko">
+            <h2 id="vaalipiiritilastot-otsikko">Vaalipiiritilastot</h2>
+            <p>Edustajien kokonaismäärä ja puoluejakauma kussakin vaalipiirissä.</p>
+            <div class="taulukon-vieritys">
+                <table>
+                    <thead><tr><th scope="col">Vaalipiiri</th><th scope="col">Edustajia</th><th scope="col">Puoluejakauma</th></tr></thead>
+                    <tbody id="vaalipiiritaulukko"></tbody>
+                </table>
+            </div>
+        </section>
     </main>
 </body>
 </html>
