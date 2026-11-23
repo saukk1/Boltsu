@@ -2,16 +2,32 @@
 <html lang="fi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Kansanedustajat</title>
     <link rel="stylesheet" href="tyyli.css">
+    <script src="ke.js" defer></script>
 </head>
 <body>
+    <main>
+        <h1>Kansanedustajat</h1>
+        <p>Hae edustajaa nimellä tai rajaa listaa puolueen mukaan.</p>
 
-    <h1>Kansanedustajat</h1>
+        <form id="hakulomake" class="suodattimet">
+            <div>
+                <label for="nimi">Nimihaku</label>
+                <input id="nimi" type="search" placeholder="Etu- tai sukunimi">
+            </div>
+            <div>
+                <label for="puolue">Puolue</label>
+                <select id="puolue">
+                    <option value="">Kaikki puolueet</option>
+                </select>
+            </div>
+            <button type="submit">Hae</button>
+        </form>
 
-    <div id="edustajat"></div>
-
-    <script src="ke.js"></script>
-
+        <p id="tilanne" role="status" aria-live="polite">Ladataan edustajia... Jos lataus ei käynnisty, avaa sovellus osoitteessa <a href="http://127.0.0.1:5000/">127.0.0.1:5000</a>.</p>
+        <ul id="edustajat"></ul>
+    </main>
 </body>
 </html>
