@@ -15,6 +15,8 @@
                 <a href="#haku">Edustajat</a>
                 <a href="#paikkajakauma">Paikkajakauma</a>
                 <a href="#vaalipiiritilastot">Vaalipiiritilastot</a>
+                <a href="#ikajakauma">Ikäjakauma</a>
+                <a href="#keskiiant">Puolueiden keski-iät</a>
             </nav>
         </div>
     </header>
@@ -62,6 +64,24 @@
                 <table>
                     <thead><tr><th scope="col">Vaalipiiri</th><th scope="col">Edustajia</th><th scope="col">Puoluejakauma</th></tr></thead>
                     <tbody id="vaalipiiritaulukko"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="ikajakauma" aria-labelledby="ikajakauma-otsikko">
+            <h2 id="ikajakauma-otsikko">Edustajien ikäjakauma</h2>
+            <p>Ikä on arvio, joka lasketaan syntymävuodesta. Tilasto koskee koko aineistoa.</p>
+            <ul id="ikakaavio" class="kaavio" aria-label="Edustajien ikäjakauma"></ul>
+            <p id="puuttuvat-iat"></p>
+        </section>
+
+        <section id="keskiiant" aria-labelledby="keskiiat-otsikko">
+            <h2 id="keskiiat-otsikko">Puolueiden keski-iät</h2>
+            <p>Keski-iät lasketaan samalla syntymävuoteen perustuvalla arviolla koko aineistosta.</p>
+            <div class="taulukon-vieritys">
+                <table>
+                    <thead><tr><th scope="col">Puolue</th><th scope="col">Keski-ikä</th><th scope="col">Edustajia mukana</th></tr></thead>
+                    <tbody id="keskiikataulukko"></tbody>
                 </table>
             </div>
         </section>

@@ -38,7 +38,8 @@ function naytaEdustajat() {
         const rivi = document.createElement("li");
         rivi.textContent = edustaja.first + " " + edustaja.last + " – " +
             edustaja.party.toUpperCase() + ", " + edustaja.constituency +
-            (edustaja.bornYear ? ", s. " + edustaja.bornYear : "");
+            (edustaja.bornYear ? ", s. " + edustaja.bornYear : "") +
+            (edustaja.minister === true ? " – Ministeri (aineiston mukaan)" : "");
         lista.appendChild(rivi);
     });
 
@@ -108,6 +109,74 @@ function naytaVaalipiiritilastot() {
     });
 }
 
+// Vain syntymävuosi on tiedossa, joten ikä on yhden vuoden tarkkuudella.
+function laskeIka(edustaja) {
+    const vuosi = new Date().getFullYear();
+    const syntymavuosi = Number(edustaja.bornYear);
+    if (!syntymavuosi || syntymavuosi > vuosi || syntymavuosi < 1900) return null;
+    return vuosi - syntymavuosi;
+}
+
+function naytaIkajakauma() {
+    const ryhmat = ["Alle 30", "30–39", "40–49", "50–59", "60–69", "70 tai yli"];
+    const maarat = [0, 0, 0, 0, 0, 0];
+    let puuttuvat = 0;
+
+    edustajat.forEach(edustaja => {
+        const ika = laskeIka(edustaja);
+        if (ika === null) puuttuvat++;
+        else if (ika < 30) maarat[0]++;
+        else if (ika < 40) maarat[1]++;
+        else if (ika < 50) maarat[2]++;
+        else if (ika < 60) maarat[3]++;
+        else if (ika < 70) maarat[4]++;
+        else maarat[5]++;
+    });
+
+    const kaavio = document.getElementById("ikakaavio");
+    const suurin = Math.max(...maarat, 1);
+    ryhmat.forEach((ryhma, indeksi) => {
+        const rivi = document.createElement("li");
+        const nimi = document.createElement("span");
+        const palkki = document.createElement("span");
+        const maara = document.createElement("span");
+        nimi.textContent = ryhma;
+        palkki.className = "palkki";
+        palkki.style.width = (maarat[indeksi] / suurin * 100) + "%";
+        palkki.setAttribute("aria-hidden", "true");
+        maara.textContent = maarat[indeksi] + " edustajaa";
+        rivi.append(nimi, palkki, maara);
+        kaavio.appendChild(rivi);
+    });
+    document.getElementById("puuttuvat-iat").textContent =
+        puuttuvat ? "Syntymävuosi puuttuu: " + puuttuvat : "";
+}
+
+function naytaKeskiIat() {
+    const puolueet = {};
+    edustajat.forEach(edustaja => {
+        const ika = laskeIka(edustaja);
+        if (ika === null) return;
+        const puolue = edustaja.party || "tuntematon";
+        if (!puolueet[puolue]) puolueet[puolue] = { summa: 0, maara: 0 };
+        puolueet[puolue].summa += ika;
+        puolueet[puolue].maara++;
+    });
+
+    const taulukko = document.getElementById("keskiikataulukko");
+    Object.keys(puolueet).sort((a, b) => a.localeCompare(b, "fi")).forEach(puolue => {
+        const tiedot = puolueet[puolue];
+        const keskiIka = (tiedot.summa / tiedot.maara).toFixed(1).replace(".", ",");
+        const rivi = document.createElement("tr");
+        [puolue.toUpperCase(), keskiIka + " vuotta", tiedot.maara].forEach(arvo => {
+            const solu = document.createElement("td");
+            solu.textContent = arvo;
+            rivi.appendChild(solu);
+        });
+        taulukko.appendChild(rivi);
+    });
+}
+
 nimihaku.addEventListener("input", naytaEdustajat);
 puoluevalikko.addEventListener("change", naytaEdustajat);
 vaalipiirivalikko.addEventListener("change", naytaEdustajat);
@@ -134,6 +203,8 @@ if (window.location.protocol === "file:" || window.location.port === "63342") {
             naytaEdustajat();
             naytaPaikkajakauma();
             naytaVaalipiiritilastot();
+            naytaIkajakauma();
+            naytaKeskiIat();
         })
         .catch(() => {
             tilanne.textContent = "Edustajatietojen lataaminen epäonnistui. Yritä ladata sivu uudelleen.";
