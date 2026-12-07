@@ -234,12 +234,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .paikat {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
-    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.salirivit {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: max-content;
+}
+
+.paikkarivi {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
 }
 
 .paikat button {
+    min-width: 29px;
+    padding: 0 2px;
     min-height: 40px;
     border: 1px solid #9aadb2;
     border-radius: 4px;

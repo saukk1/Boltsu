@@ -158,6 +158,18 @@ function naytaIstuinkartta() {
     });
     const paikat = edustajat.filter(edustaja => Number.isInteger(edustaja.seatNumber) && edustaja.seatNumber > 0 && edustaja.seatNumber <= 199)
         .sort((a, b) => a.seatNumber - b.seatNumber);
+    // Paikkanumerot eturiviltä takariville; nolla tarkoittaa puhemiestä.
+    const rivienLoput = [16, 38, 64, 96, 126, 155, 181, 199];
+    const salirivit = document.createElement("div");
+    salirivit.className = "salirivit";
+    kartta.appendChild(salirivit);
+    const rivit = rivienLoput.map(() => {
+        const rivi = document.createElement("div");
+        rivi.className = "paikkarivi";
+        return rivi;
+    });
+    // Takarivi ensin: puhemiehen paikka näkyy rivien alapuolella.
+    rivit.slice().reverse().forEach(rivi => salirivit.appendChild(rivi));
     paikat.forEach(edustaja => {
         const painike = document.createElement("button");
         const kuvaus = "Paikka " + edustaja.seatNumber + ": " + edustaja.first + " " + edustaja.last + ", " + (edustaja.party || "tuntematon").toUpperCase();
@@ -167,7 +179,8 @@ function naytaIstuinkartta() {
         painike.setAttribute("aria-label", kuvaus);
         painike.style.backgroundColor = puoluevarit[edustaja.party] || "#ddd";
         painike.addEventListener("click", () => naytaProfiili(edustaja));
-        kartta.appendChild(painike);
+        const rivi = rivienLoput.findIndex(loppu => edustaja.seatNumber <= loppu);
+        rivit[rivi].appendChild(painike);
     });
     edustajat.filter(edustaja => !Number.isInteger(edustaja.seatNumber) || edustaja.seatNumber < 1 || edustaja.seatNumber > 199)
         .forEach(edustaja => {

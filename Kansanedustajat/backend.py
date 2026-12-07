@@ -1,4 +1,5 @@
 import json
+import os
 import ssl
 import sys
 import urllib.error
@@ -9,6 +10,7 @@ from flask import Flask, jsonify, send_from_directory
 app = Flask(__name__, static_folder=None)
 
 DATA_URL = "https://users.metropolia.fi/~peterh/mps.json"
+VARATIEDOSTO = os.path.join(app.root_path, "mps.json")
 
 
 @app.route("/")
@@ -30,13 +32,19 @@ def kuvat(tiedosto):
 def edustajat():
     try:
         varmenteet = ssl.create_default_context()
-        if sys.platform == "darwin":
+        if sys.platform == "darwin" and os.path.exists("/etc/ssl/cert.pem"):
             varmenteet.load_verify_locations(cafile="/etc/ssl/cert.pem")
-        with urllib.request.urlopen(DATA_URL, timeout=10, context=varmenteet) as vastaus:
+        with urllib.request.urlopen(DATA_URL, timeout=4, context=varmenteet) as vastaus:
             data = json.load(vastaus)
+        if not isinstance(data, list):
+            raise ValueError("Virheellinen aineisto")
         return jsonify(data)
     except (urllib.error.URLError, TimeoutError, ValueError, OSError):
-        return jsonify({"virhe": "Edustajatietoja ei voitu ladata."}), 503
+        try:
+            with open(VARATIEDOSTO, encoding="utf-8") as tiedosto:
+                return jsonify(json.load(tiedosto))
+        except (OSError, ValueError):
+            return jsonify({"virhe": "Edustajatietoja ei voitu ladata."}), 503
 
 
 if __name__ == "__main__":
