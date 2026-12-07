@@ -17,6 +17,8 @@
                 <a href="#vaalipiiritilastot">Vaalipiiritilastot</a>
                 <a href="#ikajakauma">Ikäjakauma</a>
                 <a href="#keskiiant">Puolueiden keski-iät</a>
+                <a href="#ministerit">Ministerit</a>
+                <a href="#istuinkartta">Istuinkartta</a>
             </nav>
         </div>
     </header>
@@ -48,6 +50,17 @@
                 <button type="submit">Hae</button>
             </form>
             <p id="tilanne" role="status" aria-live="polite">Ladataan edustajia... Jos lataus ei käynnisty, avaa sovellus osoitteessa <a href="http://127.0.0.1:5000/">127.0.0.1:5000</a>.</p>
+            <section id="profiili" aria-labelledby="profiili-otsikko" hidden>
+                <h3 id="profiili-otsikko" tabindex="-1"></h3>
+                <img id="profiilikuva" class="profiilikuva" alt="">
+                <p id="profiili-puolue"></p>
+                <img id="puoluesymboli" class="puoluesymboli" alt="" hidden>
+                <p id="profiili-vaalipiiri"></p>
+                <p id="profiili-syntyma"></p>
+                <p id="profiili-paikka"></p>
+                <p id="profiili-twitter" hidden><a id="twitter-linkki">Twitter / X</a></p>
+                <button type="button" id="sulje-profiili">Sulje profiili</button>
+            </section>
             <ul id="edustajat" aria-label="Edustajat"></ul>
         </section>
 
@@ -84,6 +97,19 @@
                     <tbody id="keskiikataulukko"></tbody>
                 </table>
             </div>
+        </section>
+
+        <section id="ministerit" aria-labelledby="ministerit-otsikko">
+            <h2 id="ministerit-otsikko">Ministerit puolueittain</h2>
+            <p>Aineistossa ministeriksi merkityt edustajat.</p>
+            <div id="ministerilista"></div>
+        </section>
+
+        <section id="istuinkartta" aria-labelledby="istuinkartta-otsikko">
+            <h2 id="istuinkartta-otsikko">Eduskunnan istuinkartta</h2>
+            <p>Paikat ovat aineiston numerojärjestyksessä. Rivijako on viitteellinen.</p>
+            <ul id="puoluemerkinnat" aria-label="Puoluevärit"></ul>
+            <div id="paikat" class="paikat" aria-label="Edustajien paikat"></div>
         </section>
     </main>
 </body>

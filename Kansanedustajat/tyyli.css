@@ -1,39 +1,136 @@
-body {
-    margin: 0;
+* {
+    box-sizing: border-box;
 }
 
-header, main {
-    max-width: 1100px;
+body {
+    margin: 0;
+    background: #f3f6f7;
+    color: #172f3d;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+header {
+    background: #163849;
+    color: white;
+}
+
+.ylatunniste, main {
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 20px 24px;
+}
+
+.ylatunniste {
+    padding: 32px 32px 0;
 }
 
 h1 {
-    margin: 0 0 20px;
-    text-align: center;
-    font-family: Arial, sans-serif;
-    font-size: 2.5em;
+    margin: 0 0 24px;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
 }
 
 nav a {
-    display: inline-block;
-    margin: 0 12px 8px 0;
+    padding: 10px 0 14px;
+    color: #e4eff2;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-bottom: 3px solid transparent;
 }
 
-section {
-    margin-bottom: 36px;
+nav a:hover {
+    color: white;
+    border-bottom-color: #9bc9c9;
+}
+
+main {
+    padding: 32px;
+}
+
+main > section {
+    margin: 0 0 24px;
+    padding: 28px 32px;
+    background: white;
+    border: 1px solid #dfe8eb;
+    border-radius: 8px;
+}
+
+h2 {
+    margin: 0 0 8px;
+    color: #173a4b;
+    font-size: 1.4rem;
+}
+
+section > p {
+    color: #526875;
 }
 
 .suodattimet {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    gap: 14px;
     align-items: end;
-    gap: 12px;
+    margin-top: 20px;
 }
 
 label {
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
+    color: #344f5d;
+    font-size: 0.86rem;
+    font-weight: bold;
+}
+
+input, select, button {
+    font: inherit;
+}
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 10px;
+    border: 1px solid #b8cbd1;
+    border-radius: 5px;
+    background: white;
+    color: #172f3d;
+}
+
+button {
+    cursor: pointer;
+}
+
+.suodattimet > button, #sulje-profiili {
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid #1b6071;
+    border-radius: 5px;
+    background: #1b6071;
+    color: white;
+    font-weight: bold;
+}
+
+.suodattimet > button:hover, #sulje-profiili:hover {
+    background: #154e5c;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid #d19b34;
+    outline-offset: 3px;
+}
+
+#tilanne {
+    margin: 24px 0 8px;
+    color: #526875;
+    font-size: 0.9rem;
+    font-weight: bold;
 }
 
 #edustajat, .kaavio {
@@ -41,22 +138,136 @@ label {
     list-style: none;
 }
 
+#edustajat {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 28px;
+    margin: 0;
+}
+
 #edustajat li {
-    padding: 4px 0;
+    padding: 11px 0;
+    border-bottom: 1px solid #edf1f2;
+    color: #526875;
+    overflow-wrap: anywhere;
+}
+
+.nimilinkki {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #175a70;
+    text-align: left;
+    font-weight: bold;
+}
+
+.nimilinkki:hover {
+    text-decoration: underline;
+}
+
+#profiili {
+    margin: 20px 0 24px;
+    padding: 24px;
+    background: #eef5f5;
+    border: 1px solid #d6e5e5;
+    border-radius: 6px;
+}
+
+#profiili:not([hidden]) {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 4px 24px;
+    align-items: start;
+}
+
+#profiili h3 {
+    grid-column: 1 / -1;
+    margin: 0 0 14px;
+    font-size: 1.25rem;
+}
+
+#profiili p {
+    grid-column: 2;
+    margin: 8px 0;
+}
+
+.profiilikuva {
+    grid-column: 1;
+    grid-row: 2 / span 7;
+    display: block;
+    width: 140px;
+    height: 175px;
+    margin-bottom: 14px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.puoluesymboli {
+    grid-column: 2;
+    max-width: 70px;
+    max-height: 45px;
+    object-fit: contain;
+}
+
+#sulje-profiili {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 12px;
+}
+
+#puoluemerkinnat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+}
+
+.varimerkki {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #82949b;
+    border-radius: 3px;
+    vertical-align: middle;
+}
+
+.paikat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+    gap: 5px;
+}
+
+.paikat button {
+    min-height: 40px;
+    border: 1px solid #9aadb2;
+    border-radius: 4px;
+    color: #172f3d;
+}
+
+.paikat button:hover {
+    outline: 2px solid #285f70;
+}
+
+.kaavio {
+    max-width: 850px;
 }
 
 .kaavio li {
     display: grid;
-    grid-template-columns: 90px minmax(0, 1fr) 100px;
+    grid-template-columns: 90px minmax(0, 1fr) 110px;
+    gap: 12px;
     align-items: center;
-    gap: 10px;
-    margin: 8px 0;
+    margin: 12px 0;
+    font-size: 0.9rem;
 }
 
 .palkki {
     display: block;
-    min-height: 18px;
-    background: #4775a0;
+    min-height: 20px;
+    background: #3c8193;
+    border-radius: 3px;
 }
 
 .taulukon-vieritys {
@@ -64,36 +275,98 @@ label {
 }
 
 table {
+    width: 100%;
     border-collapse: collapse;
     text-align: left;
 }
 
 th, td {
-    padding: 6px 16px 6px 0;
-    border-bottom: 1px solid #ccc;
+    padding: 12px;
+    border-bottom: 1px solid #e4ecee;
     vertical-align: top;
 }
 
+th {
+    color: #526875;
+    background: #f6f9fa;
+    font-size: 0.86rem;
+}
+
+#ministerilista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+}
+
+#ministerilista h3 {
+    margin: 20px 0 4px;
+    font-size: 1rem;
+}
+
+#ministerilista ul {
+    flex-basis: 100%;
+    margin: 0;
+    padding-left: 20px;
+}
+
+@media (max-width: 850px) {
+    .suodattimet {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 600px) {
-    header, main {
-        padding-left: 16px;
-        padding-right: 16px;
+    .ylatunniste {
+        padding: 24px 18px 0;
     }
 
     h1 {
-        font-size: 2em;
+        margin-bottom: 14px;
+        font-size: 1.7rem;
     }
 
-    .suodattimet > div {
-        width: 100%;
+    nav {
+        gap: 0 16px;
     }
 
-    input, select {
-        max-width: 100%;
+    main {
+        padding: 18px 12px;
+    }
+
+    main > section {
+        padding: 22px 18px;
+    }
+
+    #edustajat {
+        grid-template-columns: 1fr;
+    }
+
+    .suodattimet {
+        grid-template-columns: 1fr;
+    }
+
+    .suodattimet > button {
+        grid-column: 1 / -1;
     }
 
     .kaavio li {
-        grid-template-columns: 76px minmax(0, 1fr) 90px;
-        gap: 6px;
+        grid-template-columns: 72px minmax(0, 1fr) 90px;
+        gap: 8px;
+        font-size: 0.8rem;
+    }
+
+    th, td {
+        padding: 10px 8px;
+    }
+
+    #profiili:not([hidden]) {
+        grid-template-columns: 100px minmax(0, 1fr);
+        gap: 4px 16px;
+        padding: 16px;
+    }
+
+    .profiilikuva {
+        width: 100px;
+        height: 125px;
     }
 }

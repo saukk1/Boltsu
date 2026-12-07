@@ -7,6 +7,7 @@ const lista = document.getElementById("edustajat");
 const tilanne = document.getElementById("tilanne");
 let edustajat = [];
 let tiedotLadattu = false;
+let profiilinAvaaja = null;
 
 function naytaEdustajat() {
     if (!tiedotLadattu) return;
@@ -36,16 +37,125 @@ function naytaEdustajat() {
     lista.replaceChildren();
     tulokset.forEach(edustaja => {
         const rivi = document.createElement("li");
-        rivi.textContent = edustaja.first + " " + edustaja.last + " – " +
+        const painike = document.createElement("button");
+        painike.type = "button";
+        painike.className = "nimilinkki";
+        painike.textContent = edustaja.first + " " + edustaja.last;
+        painike.addEventListener("click", () => naytaProfiili(edustaja));
+        rivi.appendChild(painike);
+        rivi.append(" – " +
             edustaja.party.toUpperCase() + ", " + edustaja.constituency +
             (edustaja.bornYear ? ", s. " + edustaja.bornYear : "") +
-            (edustaja.minister === true ? " – Ministeri (aineiston mukaan)" : "");
+            (edustaja.minister === true ? " – Ministeri (aineiston mukaan)" : ""));
         lista.appendChild(rivi);
     });
 
     tilanne.textContent = tulokset.length === 0
         ? "Hakuehdoilla ei löytynyt edustajia."
         : "Edustajia: " + tulokset.length;
+}
+
+function naytaProfiili(edustaja) {
+    profiilinAvaaja = document.activeElement;
+    const nimi = edustaja.first + " " + edustaja.last;
+    const profiili = document.getElementById("profiili");
+    const otsikko = document.getElementById("profiili-otsikko");
+    const kuva = document.getElementById("profiilikuva");
+    const symboli = document.getElementById("puoluesymboli");
+    const twitter = document.getElementById("profiili-twitter");
+    const twitterLinkki = document.getElementById("twitter-linkki");
+
+    otsikko.textContent = nimi;
+    kuva.alt = "Kuva: " + nimi;
+    kuva.onerror = () => {
+        kuva.onerror = null;
+        kuva.src = "/kuvat/oletus.svg";
+        kuva.alt = "Kuvaa ei saatavilla";
+    };
+    kuva.src = "/kuvat/edustajat/" + edustaja.personNumber + ".jpg";
+    document.getElementById("profiili-puolue").textContent = "Puolue: " + (edustaja.party || "Ei tiedossa").toUpperCase();
+    symboli.hidden = !edustaja.party;
+    symboli.alt = edustaja.party ? edustaja.party.toUpperCase() + "-puolueen symboli" : "";
+    symboli.onerror = () => { symboli.hidden = true; };
+    symboli.src = "/kuvat/puolueet/" + (edustaja.party || "") + ".jpg";
+    document.getElementById("profiili-vaalipiiri").textContent = "Vaalipiiri: " + (edustaja.constituency || "Ei tiedossa");
+    document.getElementById("profiili-syntyma").textContent = "Syntymävuosi: " + (edustaja.bornYear || "Ei tiedossa");
+    document.getElementById("profiili-paikka").textContent = "Paikkanumero: " + (edustaja.seatNumber ?? "Ei tiedossa");
+
+    // Linkki näytetään vain, jos aineistossa on turvallinen Twitter- tai X-osoite.
+    twitter.hidden = true;
+    try {
+        const osoite = new URL(edustaja.twitter);
+        if (osoite.protocol === "https:" && ["twitter.com", "www.twitter.com", "x.com", "www.x.com"].includes(osoite.hostname)) {
+            twitterLinkki.href = osoite.href;
+            twitter.hidden = false;
+        }
+    } catch (virhe) {
+        // Puuttuva tai virheellinen osoite jätetään piiloon.
+    }
+
+    profiili.hidden = false;
+    profiili.scrollIntoView();
+    otsikko.focus();
+}
+
+document.getElementById("sulje-profiili").addEventListener("click", () => {
+    document.getElementById("profiili").hidden = true;
+    if (profiilinAvaaja && profiilinAvaaja.isConnected) profiilinAvaaja.focus();
+});
+
+const puoluevarit = {
+    sd: "#f4b4b4", ps: "#f9d99b", kok: "#b5d5f1", kesk: "#b9dfbd",
+    vihr: "#bce3d3", vas: "#e4b7ce", r: "#f4e3a8", kd: "#d2c5e8", liik: "#c5d8ec"
+};
+
+function naytaMinisterit() {
+    const kohde = document.getElementById("ministerilista");
+    const ministerit = edustajat.filter(edustaja => edustaja.minister === true);
+    const puolueet = [...new Set(ministerit.map(edustaja => edustaja.party || "tuntematon"))].sort();
+    if (ministerit.length === 0) {
+        kohde.textContent = "Aineistossa ei ole ministeriksi merkittyjä edustajia.";
+    }
+    puolueet.forEach(puolue => {
+        const otsikko = document.createElement("h3");
+        const lista = document.createElement("ul");
+        otsikko.textContent = puolue.toUpperCase();
+        kohde.appendChild(otsikko);
+        ministerit.filter(edustaja => (edustaja.party || "tuntematon") === puolue).forEach(edustaja => {
+            const rivi = document.createElement("li");
+            rivi.textContent = edustaja.first + " " + edustaja.last;
+            lista.appendChild(rivi);
+        });
+        kohde.appendChild(lista);
+    });
+}
+
+function naytaIstuinkartta() {
+    const kartta = document.getElementById("paikat");
+    const selite = document.getElementById("puoluemerkinnat");
+    const puolueet = [...new Set(edustajat.map(edustaja => edustaja.party || "tuntematon"))].sort();
+    puolueet.forEach(puolue => {
+        const rivi = document.createElement("li");
+        const vari = document.createElement("span");
+        vari.className = "varimerkki";
+        vari.style.backgroundColor = puoluevarit[puolue] || "#ddd";
+        vari.setAttribute("aria-hidden", "true");
+        rivi.append(vari, " " + puolue.toUpperCase());
+        selite.appendChild(rivi);
+    });
+    const paikat = edustajat.filter(edustaja => Number.isInteger(edustaja.seatNumber) && edustaja.seatNumber >= 0)
+        .sort((a, b) => a.seatNumber - b.seatNumber);
+    paikat.forEach(edustaja => {
+        const painike = document.createElement("button");
+        const kuvaus = "Paikka " + edustaja.seatNumber + ": " + edustaja.first + " " + edustaja.last + ", " + (edustaja.party || "tuntematon").toUpperCase();
+        painike.type = "button";
+        painike.textContent = edustaja.seatNumber;
+        painike.title = kuvaus;
+        painike.setAttribute("aria-label", kuvaus);
+        painike.style.backgroundColor = puoluevarit[edustaja.party] || "#ddd";
+        painike.addEventListener("click", () => naytaProfiili(edustaja));
+        kartta.appendChild(painike);
+    });
 }
 
 function taytaValikko(valikko, arvot, isotKirjaimet = false) {
@@ -205,6 +315,8 @@ if (window.location.protocol === "file:" || window.location.port === "63342") {
             naytaVaalipiiritilastot();
             naytaIkajakauma();
             naytaKeskiIat();
+            naytaMinisterit();
+            naytaIstuinkartta();
         })
         .catch(() => {
             tilanne.textContent = "Edustajatietojen lataaminen epäonnistui. Yritä ladata sivu uudelleen.";

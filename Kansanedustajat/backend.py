@@ -21,6 +21,11 @@ def tiedostot(tiedosto):
     return send_from_directory(app.root_path, tiedosto)
 
 
+@app.route("/kuvat/<path:tiedosto>")
+def kuvat(tiedosto):
+    return send_from_directory(app.root_path + "/kuvat", tiedosto)
+
+
 @app.route("/edustajat")
 def edustajat():
     try:
